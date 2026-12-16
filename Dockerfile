@@ -11,4 +11,5 @@ RUN wget -q https://github.com/pocketbase/pocketbase/releases/download/v${PB_VER
 
 EXPOSE 8080
 
-CMD /pb/pocketbase superuser upsert "abdallahbentorkiia111@gmail.com" "PromptForge2026#Admin" --dir=/pb/pb_data && /pb/pocketbase serve --http=0.0.0.0:8080 --dir=/pb/pb_data
+COPY pb_migrations /pb/pb_migrations
+CMD /pb/pocketbase superuser upsert "abdallahbentorkiia111@gmail.com" "PromptForge2026#Adm" && /pb/pocketbase serve --http=0.0.0.0:8080 --dir=/pb/pb_data --migrationsDir=/pb/pb_migrations
